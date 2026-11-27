@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Java (JDK 17+)
+- Java (JDK 25+)
 - Maven (or the Maven wrapper `./mvnw`)
 - Docker & Docker Compose
 
