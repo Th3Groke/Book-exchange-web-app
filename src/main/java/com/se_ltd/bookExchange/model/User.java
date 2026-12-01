@@ -29,7 +29,6 @@ public class User {
     this.passwordHash = passwordHash;
   }
 
-
   public Long getId() {
     return id;
   }
@@ -42,7 +41,7 @@ public class User {
     return passwordHash;
   }
 
-  public String GetRole() {
+  public String getRole() {
     return role;
   }
 }
