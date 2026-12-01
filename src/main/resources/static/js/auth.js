@@ -29,7 +29,7 @@ if (registerForm) {
       } else if (err.status === 400) {
         errorEl.textContent = err.message;
       } else if (!err.status) {
-        errorEl.textContent = 'Server cannot be raeched';
+        errorEl.textContent = 'Server cannot be reached. (did you run the docker u idiot?)';
       } else {
         errorEl.textContent = 'Something went wrong. Please try again.';
       }
