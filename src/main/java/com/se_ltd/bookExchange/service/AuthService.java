@@ -34,7 +34,7 @@ public class AuthService {
         return new UserResponse(
             savedUser.getId(),
             savedUser.getEmail(),
-            savedUser.GetRole()
+            savedUser.getRole()
         );
     }
 }
