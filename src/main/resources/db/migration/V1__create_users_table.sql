@@ -5,3 +5,4 @@ CREATE TABLE users (
     role VARCHAR(255) NOT NULL,
     created_at TIMESTAMP WITH TIME ZONE NOT NULL
 );
+
