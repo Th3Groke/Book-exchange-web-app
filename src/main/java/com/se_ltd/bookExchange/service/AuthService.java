@@ -33,7 +33,7 @@ public class AuthService {
     String hashedPassord = passwordEncoder.encode(request.password());
     User savedUser = userRepository.save(new User(normalizedEmail, hashedPassord));
 
-    return new UserResponse(savedUser.getId(), savedUser.getEmail(), savedUser.getRole());
+    return new UserResponse(savedUser.getId(), savedUser.getEmail(), savedUser.getUserRole());
   }
 
   @Transactional(readOnly = true)
@@ -47,7 +47,7 @@ public class AuthService {
     if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
       throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password.");
     }
-    return new UserResponse(user.getId(), user.getEmail(), user.getRole());
+    return new UserResponse(user.getId(), user.getEmail(), user.getUserRole());
   }
 
   @Transactional(readOnly = true)
@@ -57,6 +57,6 @@ public class AuthService {
             .findById(id)
             .orElseThrow(
                 () -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Not logged in."));
-    return new UserResponse(user.getId(), user.getEmail(), user.getRole());
+    return new UserResponse(user.getId(), user.getEmail(), user.getUserRole());
   }
 }

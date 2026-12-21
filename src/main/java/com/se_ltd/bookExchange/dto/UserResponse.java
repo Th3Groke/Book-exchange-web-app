@@ -1,3 +1,5 @@
 package com.se_ltd.bookExchange.dto;
 
-public record UserResponse(Long id, String email, String role) {}
+import com.se_ltd.bookExchange.model.UserRole;
+
+public record UserResponse(Long id, String email, UserRole role) {}
