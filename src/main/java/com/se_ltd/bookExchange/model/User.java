@@ -18,8 +18,8 @@ public class User {
   @Column(nullable = false, unique = true)
   private String email;
 
-  @Column
-  private String phonenumber;
+  @Column(name = "phone_number")
+  private String phoneNumber;
 
   @Column(name = "password_hash", nullable = false)
   private String passwordHash;
@@ -59,14 +59,14 @@ public class User {
     return email;
   }
 
-  public String getPhoneNumber() { return phonenumber; }
-
-  public void setPhoneNumber(String newPhoneNumber){
-      this.phonenumber = newPhoneNumber;
+  public void setEmail(String newEmail) {
+      this.email = newEmail;
   }
 
-  public void setEmail(String newEmail){
-      this.email = newEmail;
+  public String getPhoneNumber() { return phoneNumber; }
+
+  public void setPhoneNumber(String newPhoneNumber) {
+      this.phoneNumber = newPhoneNumber;
   }
 
   public String getPasswordHash() {
