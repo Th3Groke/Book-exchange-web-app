@@ -2,6 +2,8 @@ package com.se_ltd.bookExchange.model;
 
 import jakarta.persistence.*;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "users")
@@ -32,6 +34,9 @@ public class User {
   @Enumerated(EnumType.STRING)
   @Column(nullable = false)
   private AccountStatus status = AccountStatus.ACTIVE;
+
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+  private List<Shelf> shelves = new ArrayList<>();
 
   public User() {}
 
@@ -85,4 +90,16 @@ public class User {
   }
 
   public Instant getAccountCreationDate() { return createdAt; }
+
+  public List<Shelf> getShelves() { return shelves; }
+
+  public void addShelf(Shelf shelf) {
+      shelf.setUser(this);
+  }
+
+  public void removeShelf(Shelf shelf) {
+      if (shelves.remove(shelf)) {
+          shelf.setUser(null);
+        }
+    }
 }
