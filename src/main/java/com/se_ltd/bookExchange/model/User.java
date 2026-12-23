@@ -12,8 +12,7 @@ public class User {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
-  @Column
-  private String username;
+  @Column private String username;
 
   @Column(nullable = false, unique = true)
   private String email;
@@ -49,10 +48,12 @@ public class User {
     return id;
   }
 
-  public String getUsername() { return username; }
+  public String getUsername() {
+    return username;
+  }
 
   public void setUsername(String newUsername) {
-      this.username = newUsername;
+    this.username = newUsername;
   }
 
   public String getEmail() {
@@ -60,13 +61,15 @@ public class User {
   }
 
   public void setEmail(String newEmail) {
-      this.email = newEmail;
+    this.email = newEmail;
   }
 
-  public String getPhoneNumber() { return phoneNumber; }
+  public String getPhoneNumber() {
+    return phoneNumber;
+  }
 
   public void setPhoneNumber(String newPhoneNumber) {
-      this.phoneNumber = newPhoneNumber;
+    this.phoneNumber = newPhoneNumber;
   }
 
   public String getPasswordHash() {
@@ -74,32 +77,40 @@ public class User {
   }
 
   public void setPasswordHash(String newPasswordHash) {
-      this.passwordHash = newPasswordHash;
+    this.passwordHash = newPasswordHash;
   }
 
-  public UserRole getUserRole() { return role; }
+  public UserRole getUserRole() {
+    return role;
+  }
 
   public void setUserRole(UserRole newUserRole) {
-      this.role = newUserRole;
+    this.role = newUserRole;
   }
 
-  public AccountStatus getAccountStatus() { return status; }
+  public AccountStatus getAccountStatus() {
+    return status;
+  }
 
   public void setAccountStatus(AccountStatus newAccountStatus) {
-      this.status = newAccountStatus;
+    this.status = newAccountStatus;
   }
 
-  public Instant getAccountCreationDate() { return createdAt; }
+  public Instant getAccountCreationDate() {
+    return createdAt;
+  }
 
-  public List<Shelf> getShelves() { return shelves; }
+  public List<Shelf> getShelves() {
+    return shelves;
+  }
 
   public void addShelf(Shelf shelf) {
-      shelf.setUser(this);
+    shelf.setUser(this);
   }
 
   public void removeShelf(Shelf shelf) {
-      if (shelves.remove(shelf)) {
-          shelf.setUser(null);
-        }
+    if (shelves.remove(shelf)) {
+      shelf.setUser(null);
     }
+  }
 }
