@@ -4,6 +4,7 @@ import com.se_ltd.bookExchange.dto.LoginRequest;
 import com.se_ltd.bookExchange.dto.RegisterRequest;
 import com.se_ltd.bookExchange.dto.UserResponse;
 import com.se_ltd.bookExchange.service.AuthService;
+import com.se_ltd.bookExchange.util.SessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
@@ -22,11 +23,7 @@ public class AuthController {
 
   @GetMapping("/me")
   public ResponseEntity<UserResponse> me(HttpServletRequest request) {
-    HttpSession session = request.getSession(false);
-    if (session == null || session.getAttribute("USER_ID") == null) {
-      return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
-    }
-    Long userId = (Long) session.getAttribute("USER_ID");
+    Long userId = SessionUtils.requireUserId(request);
     return ResponseEntity.ok(authService.getUserById(userId));
   }
 
@@ -49,7 +46,7 @@ public class AuthController {
   public ResponseEntity<UserResponse> login(
       @Valid @RequestBody LoginRequest request, HttpSession session) {
     UserResponse user = authService.login(request);
-    session.setAttribute("USER_ID", user.id());
+    session.setAttribute(SessionUtils.USER_ID_ATTR, user.id());
     return ResponseEntity.ok(user);
   }
 }
