@@ -31,3 +31,12 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+### Node / Env ###
+node_modules/
+.env
+.env.local
