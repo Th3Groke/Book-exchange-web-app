@@ -1,0 +1,24 @@
+name: PR Title Check
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+jobs:
+  check-pr-title:
+    name: Conventional PR Title
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          re='^(feat|fix|style|refactor|chore|docs|test)(\([a-z0-9_-]+\))?: .+'
+          if [[ ! "$PR_TITLE" =~ $re ]]; then
+            echo "::error::PR title must follow Conventional Commits: <type>: <description>"
+            echo "Allowed types: feat, fix, style, refactor, chore, docs, test (optional scope, e.g. fix(db): ...)"
+            echo "Current title: $PR_TITLE"
+            exit 1
+          fi
+          echo "PR title looks good: $PR_TITLE"
