@@ -78,6 +78,31 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 			</plugin>
+			<plugin>
+				<groupId>com.diffplug.spotless</groupId>
+				<artifactId>spotless-maven-plugin</artifactId>
+				<version>3.12.0</version>
+				<configuration>
+					<ratchetFrom>origin/main</ratchetFrom>
+					<java>
+						<googleJavaFormat>
+							<version>2.0.0</version>
+							<style>GOOGLE</style>
+						</googleJavaFormat>
+						<removeUnusedImports />
+					</java>
+					<formats>
+						<format>
+							<includes>
+								<include>src/main/resources/static/**/*.html</include>
+								<include>src/main/resources/static/**/*.js</include>
+								<include>src/main/resources/static/**/*.css</include>
+							</includes>
+							<prettier />
+						</format>
+					</formats>
+				</configuration>
+			</plugin>
 		</plugins>
 	</build>
 </project>
