@@ -1,7 +1,7 @@
 # Top-most EditorConfig file
 root = true
 
-# Default settings for all files (matches standard Java conventions)
+# Default settings for all files
 [*]
 charset = utf-8
 end_of_line = lf
@@ -10,8 +10,8 @@ indent_size = 4
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-# Frontend and config files (2-space indentation is standard)
-[*.{html,css,js,json,yml,yaml,xml}]
+# Java (Google Java Format), frontend, and config files (2-space indentation)
+[*.{java,html,css,js,json,yml,yaml,xml}]
 indent_size = 2
 
 # Markdown: keep trailing spaces (two spaces create a line break)
