@@ -4,20 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Book Exchange</title>
-    <link href="css/styles.css" rel="stylesheet" />
+    <link href="/css/styles.css" rel="stylesheet" />
   </head>
   <body>
-    <h1>Hello world!!</h1>
-    it works correctly PZDR
-    <div id="auth-guest">
-      <a href="/login.html">Login to account</a>
-      <a href="/register.html">Register an account</a>
-    </div>
-    <div id="auth-user" hidden>
-      <span>Logged in as <strong id="user-email"></strong></span>
-      <button type="button" id="logout-btn">Logout</button>
-    </div>
+    <header class="navbar">
+      <a class="navbar-brand" href="/index.html">Book Exchange</a>
+    </header>
 
+    <main class="hero">
+      <h1>Give books a second life</h1>
+      <p>Offer books you have read and find the ones you want.</p>
+
+      <div id="auth-guest">
+        <a class="btn" href="/login.html">Login to account</a>
+        <a class="btn" href="/register.html">Register new account</a>
+      </div>
+
+      <div id="auth-user" hidden>
+        <p>Logged in as <strong id="user-email"></strong></p>
+        <button type="button" id="logout-btn">Logout</button>
+      </div>
+    </main>
     <script src="/js/api.js" defer></script>
     <script src="/js/main.js" defer></script>
   </body>
