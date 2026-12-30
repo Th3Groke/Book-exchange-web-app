@@ -1,0 +1,149 @@
+/* variables */
+:root {
+  --font: "Segoe UI", system-ui, Arial, sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-size: 16px;
+
+  --bg: #d8e1e9;
+  --card: #ffffff;
+  --text: #1f2d3d;
+  --muted: #4a5b6e;
+  --primary: #34557d;
+  --primary-dark: #26405f;
+  --border: #b3c5d7;
+  --error: #b3261e;
+
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 32px;
+}
+
+/*base*/
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--font-size);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+.navbar-brand {
+  font-family: var(--font-heading);
+}
+
+a {
+  color: var(--primary);
+}
+
+/*navbar*/
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--card);
+  border-bottom: 3px solid var(--border);
+}
+
+.navbar-brand {
+  color: var(--text);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/*home page*/
+.hero {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+}
+
+/*buttons*/
+button,
+.btn {
+  display: inline-block;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--primary);
+  color: white;
+  font: inherit;
+  text-decoration: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover,
+.btn:hover {
+  background: var(--primary-dark);
+}
+
+button:disabled,
+.btn:disabled {
+  opacity: 0.6;
+}
+
+/*forms*/
+.auth-container {
+  max-width: 400px;
+  margin: var(--space-lg) auto;
+  padding: var(--space-lg);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.form-group {
+  margin-bottom: var(--space-md);
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+}
+.form-group input {
+  width: 100%;
+  padding: var(--space-sm);
+  font: inherit;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+}
+.auth-container button {
+  width: 100%;
+}
+.auth-switch {
+  text-align: center;
+}
+.error {
+  color: var(--error);
+}
+
+/*book card*/
+.book-card {
+  margin-bottom: var(--space-md);
+  padding: var(--space-md);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/*mobile*/
+@media (max-width: 480px) {
+  .auth-container {
+    margin: var(--space-md);
+    padding: var(--space-md);
+  }
+
+  .hero .btn {
+    display: block;
+    margin-bottom: var(--space-sm);
+  }
+}
