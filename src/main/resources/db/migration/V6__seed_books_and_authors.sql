@@ -27,8 +27,8 @@ VALUES
     (8, 'Jay', 'Kordich', NULL, '2017-05-27', 'american',
      'John Kordich was an American author who advocated juicing and juice fasting. He also marketed a line of "Juiceman" juicers and was a frequent fixture in television infomercials beginning in the 1990s.'),
 
-    (9, 'God', '', NULL, NULL, 'unknown',
-     'God is... was... actually, before we begin the biography, we need to clear up some things. Which God are we talking about? Does God exist, or is He only a subject of religious writings? Is God dead? Did we, as Nietzsche wrote, kill Him? Can a God even be killed? Some JRPGs confirm this possibility, for example in Final Fantasy series, where you basically end up killing a God in every title. But if so, then what? Can a God ressurrect himself? He technically did, right? The whole Easter thing. That reminds me, why exactly is Easter''s date changing every year? Like are religious people uncertain on when did the resurrection take place? What even is time? Did God exist before time? Did He create time? How can time be created, if so, when was it created? Wait. When? That is time related. How can something take place without time existing? Wait, I''m running out of wor	'),
+    (9, 'God', '-', NULL, NULL, 'unknown',
+     'God is... was... actually, before we begin the biography, we need to clear up some things. Which God are we talking about? Does God exist, or is He only a subject of religious writings? Is God dead? Did we, as Nietzsche wrote, kill Him? Can a God even be killed? Some JRPGs confirm this possibility, for example in Final Fantasy series, where you basically end up killing a God in every title. But if so, then what? Can a God ressurrect himself? He technically did, right? The whole Easter thing. That reminds me, why exactly is Easter''s date changing every year? Like are religious people uncertain on when did the resurrection take place? What even is time? Did God exist before time? Did He create time? How can time be created, if so, when was it created? Wait. When? That is time related. How can something take place without time existing? Wait, I''m running out of wor'),
 
     (10, 'The', 'Disciples', NULL, NULL, 'unknown',
      'In Christianity, a disciple is a dedicated follower of Jesus. This term is found in the New Testament only in the Gospels and Acts. Originating in the ancient Near East, the concept of a disciple is an adherent of a teacher. Discipleship is not the same as being a student in the modern sense; a disciple in the ancient biblical world actively imitated both the life and teaching of the master. It was a deliberate apprenticeship which made the fully formed disciple a living copy of the master.'),
@@ -142,3 +142,7 @@ VALUES
     -- Michael Rosen
     (13, 14),
     (13, 15);
+
+-- magic lines to set increment internal table counters
+SELECT setval(pg_get_serial_sequence('authors', 'id'), (SELECT MAX(id) FROM authors));
+SELECT setval(pg_get_serial_sequence('books', 'id'), (SELECT MAX(id) FROM books));
