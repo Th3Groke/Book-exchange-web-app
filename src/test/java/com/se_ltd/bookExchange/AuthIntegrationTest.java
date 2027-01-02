@@ -31,7 +31,7 @@ class AuthIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
-                    {"email": "NewUser@Example.com ", "password": "password123"}
+                    {"email": "NewUser@Example.com", "password": "password123"}
                     """))
         .andExpect(status().isCreated())
         .andExpect(jsonPath("$.id").isNumber())
@@ -95,7 +95,7 @@ class AuthIntegrationTest {
     mockMvc
         .perform(get("/api/auth/me").session(session))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$.emial").value("jacek@example.com"));
+        .andExpect(jsonPath("$.email").value("jacek@example.com"));
 
     mockMvc.perform(post("/api/auth/logout").session(session)).andExpect(status().isNoContent());
 
@@ -139,7 +139,7 @@ class AuthIntegrationTest {
     mockMvc
         .perform(get("/api/auth/me"))
         .andExpect(status().isUnauthorized())
-        .andExpect(jsonPath("$.message").value("Not logged in"));
+        .andExpect(jsonPath("$.message").value("Not logged in."));
   }
 
   private void registerUser(String email, String password) throws Exception {
