@@ -31,3 +31,15 @@
   ```bash
   docker compose down
   ```
+## Documentation
+
+The planning documents and design artifacts for the Book Exchange project are available in the `docs/` directory.
+
+### Specifications
+
+- [Use Case Scenarios](docs/specs/use-case-scenarios.pdf)
+- [System Dictionary](docs/specs/system-dictionary.pdf)
+
+### Diagrams
+
+- [Class Diagram](docs/diagrams/class-diagram.pdf)
