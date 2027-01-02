@@ -13,7 +13,7 @@ public final class SessionUtils {
   public static Long requireUserId(HttpServletRequest request) {
     HttpSession session = request.getSession(false);
     if (session == null || session.getAttribute(USER_ID_ATTR) == null) {
-      throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Not logged in");
+      throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Not logged in.");
     }
     return (Long) session.getAttribute(USER_ID_ATTR);
   }
